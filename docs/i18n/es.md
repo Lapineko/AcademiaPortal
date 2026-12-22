@@ -148,7 +148,7 @@ AcademiaPortal/
 ## Problema conocido (compilación)
 
 - Los 15 archivos fuente Java del repositorio (en `src/main/java/`) comienzan actualmente todos con un BOM UTF-8 (`\ufeff`). Ejecutar `./mvnw clean package` como se indica arriba falla en la fase compile con el error de javac `illegal character: '\ufeff'`, y **no se genera ningún WAR**.
-- Dirección de solución: guarde primero los archivos fuente Java como UTF-8 sin BOM y vuelva a ejecutar la compilación.
+- Posible solución: guarde primero los archivos fuente Java como UTF-8 sin BOM y vuelva a ejecutar la compilación.
 - Aspectos aún no verificados en la práctica: la compilación del proyecto y la generación del WAR, la conexión a la base de datos y el acceso a las páginas tras el despliegue. Los pasos correspondientes de este documento no se han confirmado en un entorno real; confíe en los resultados de sus propias pruebas.
 
 ## Contribuir
