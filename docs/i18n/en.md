@@ -6,7 +6,7 @@ A portal website system for academic departments, used to publish news and annou
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**Language / 语言 / 言語 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## Overview
 
@@ -109,7 +109,7 @@ Sign in with an account whose role in the `Users` table is `admin` or `adminteac
 - **News management**: publish, edit, and delete articles; configure pinning and view permissions.
 - **Carousel management**: upload, order, activate, or deactivate home page carousel images.
 
-The sample accounts in `src/main/2.sql` are for initial evaluation only; replace them with your own account data before deployment.
+The sample accounts in `src/main/2.sql` are meant only for trying out the application; replace them with your own account data before deployment.
 
 ## Configuration
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # SQLHelper database utility
 ├── src/main/webapp/
 │   ├── APMS/       # Back-end administration pages
+│   ├── editer/     # Editor front-end resources (JS/CSS)
 │   ├── styles/     # Front-end styles
 │   ├── images/     # Site images
+│   ├── error.jsp   # Error page
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # Carousel table script
+│   └── news.sql     # News table script
 ├── src/main/1.sql  # News, attachment, and carousel table schemas
 ├── src/main/2.sql  # User table and sample accounts
 ├── pom.xml         # Maven build configuration

@@ -6,7 +6,7 @@
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**语言 / Language / 言語 / 언어:** [简体中文](README.md) | [正體中文](docs/i18n/zh-TW.md) | [English](docs/i18n/en.md) | [Français](docs/i18n/fr.md) | [Deutsch](docs/i18n/de.md) | [日本語](docs/i18n/ja.md) | [Español](docs/i18n/es.md) | [한국어](docs/i18n/ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](README.md) | [正體中文](docs/i18n/zh-TW.md) | [English](docs/i18n/en.md) | [Français](docs/i18n/fr.md) | [Deutsch](docs/i18n/de.md) | [日本語](docs/i18n/ja.md) | [Español](docs/i18n/es.md) | [한국어](docs/i18n/ko.md)
 
 ## 简介
 
@@ -109,7 +109,7 @@ mvnw.cmd clean package
 - **新闻管理**：发布、编辑、删除新闻，设置置顶与查看权限。
 - **轮播图管理**：上传、排序、启用或停用首页轮播图。
 
-`src/main/2.sql` 中的示例账号仅用于初始化体验，部署前请替换为自己的账号数据。
+`src/main/2.sql` 中的示例账号仅供初次试用，部署前请替换为自己的账号数据。
 
 ## 配置说明
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # SQLHelper 数据库工具类
 ├── src/main/webapp/
 │   ├── APMS/       # 后台管理页面
+│   ├── editer/     # 编辑器前端资源（JS/CSS）
 │   ├── styles/     # 前台样式
 │   ├── images/     # 站点图片
+│   ├── error.jsp   # 错误页面
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # 轮播图表建表脚本
+│   └── news.sql     # 新闻表建表脚本
 ├── src/main/1.sql  # 新闻、附件、轮播图表结构
 ├── src/main/2.sql  # 用户表及示例账号
 ├── pom.xml         # Maven 构建配置

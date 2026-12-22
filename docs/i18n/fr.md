@@ -6,11 +6,11 @@ Un système de portail web pour les départements universitaires, permettant de 
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**Langue / Language / 语言 / 言語 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## Présentation
 
-AcademiaPortal est un portail de faculté basé sur Java EE (Servlet / JSP / JSTL). Le front-office s'adresse aux étudiants, aux enseignants et au public : il présente les actualités par rubrique (présentation de la faculté, corps enseignant, notices pédagogiques, etc.) avec un carrousel sur la page d'accueil. Le back-office (le système d'administration APMS) offre aux administrateurs des outils visuels pour gérer les actualités, les carrousels et les pièces jointes. Les utilisateurs se connectent avec un compte, et le système contrôle l'accès au back-office ainsi qu'à certains contenus d'actualités selon leur rôle (étudiant, enseignant, administrateur, etc.).
+AcademiaPortal est un portail de faculté basé sur Java EE (Servlet / JSP / JSTL). Le front-office s'adresse aux étudiants, aux enseignants et au public : il présente les actualités par rubrique (présentation de la faculté, corps enseignant, informations de la scolarité, etc.) avec un carrousel sur la page d'accueil. Le back-office (le système d'administration APMS) offre aux administrateurs des outils visuels pour gérer les actualités, les carrousels et les pièces jointes. Les utilisateurs se connectent avec un compte, et le système contrôle l'accès au back-office ainsi qu'à certains contenus d'actualités selon leur rôle (étudiant, enseignant, administrateur, etc.).
 
 ## Fonctionnalités clés
 
@@ -28,7 +28,7 @@ AcademiaPortal est un portail de faculté basé sur Java EE (Servlet / JSP / JST
 | Back-end | Java EE (Servlet 4.0, JSP, JSTL 1.2) |
 | Front-end | HTML, CSS, JavaScript |
 | Base de données | MySQL (mysql-connector-java 8.0.27) |
-| Build | Maven 3.8.5 (Maven Wrapper inclus), packaging WAR |
+| Compilation | Maven 3.8.5 (Maven Wrapper inclus), empaquetage en WAR |
 | Environnement d'exécution | JDK 8, conteneur de Servlets compatible avec l'espace de noms `javax.servlet` (par ex. Tomcat 9) |
 
 ## Démarrage rapide
@@ -77,7 +77,7 @@ Les paramètres de connexion se trouvent dans `src/main/java/com/academiaportal/
 mvnw.cmd clean package
 ```
 
-Le build produit `target/AcademiaPortal-1.0-SNAPSHOT.war`.
+La compilation produit `target/AcademiaPortal-1.0-SNAPSHOT.war`.
 
 ### 5. Déployer et accéder
 
@@ -109,7 +109,7 @@ Connectez-vous avec un compte dont le rôle dans la table `Users` est `admin` ou
 - **Gestion des actualités** : publier, modifier, supprimer des articles ; configurer l'épinglage et les permissions de lecture.
 - **Gestion du carrousel** : téléverser, ordonner, activer ou désactiver les images du carrousel de la page d'accueil.
 
-Les comptes d'exemple dans `src/main/2.sql` servent uniquement à l'évaluation initiale ; remplacez-les par vos propres données de compte avant le déploiement.
+Les comptes d'exemple dans `src/main/2.sql` sont fournis uniquement pour vos premiers essais ; remplacez-les par vos propres données de compte avant le déploiement.
 
 ## Configuration
 
@@ -131,12 +131,17 @@ AcademiaPortal/
 │   └── util/       # Classe utilitaire de base de données SQLHelper
 ├── src/main/webapp/
 │   ├── APMS/       # Pages d'administration back-office
+│   ├── editer/     # Ressources front-end de l'éditeur (JS/CSS)
 │   ├── styles/     # Styles du front-office
 │   ├── images/     # Images du site
+│   ├── error.jsp   # Page d'erreur
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # Script de la table carrousel
+│   └── news.sql     # Script de la table actualités
 ├── src/main/1.sql  # Schémas des tables actualités, pièces jointes et carrousel
 ├── src/main/2.sql  # Table des utilisateurs et comptes d'exemple
-├── pom.xml         # Configuration du build Maven
+├── pom.xml         # Configuration de la compilation Maven
 └── mvnw / mvnw.cmd # Scripts Maven Wrapper
 ```
 

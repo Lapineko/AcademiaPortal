@@ -6,11 +6,11 @@
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**言語 / Language / 语言 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## 概要
 
-AcademiaPortal は Java EE（Servlet / JSP / JSTL）ベースの学部ポータルサイトです。フロント側は学生・教職員および一般利用者に向けて、学部紹介、教員組織、教務通知などのニュースをカテゴリ別に表示し、トップページにはカルーセルを備えます。バック側（APMS 管理システム）では、管理者がニュース、カルーセル画像、添付ファイルを画面上で保守できます。ユーザーはアカウントでログインし、ロール（学生、教員、管理者など）に応じてバックオフィスや特定のニュースコンテンツへのアクセスが制御されます。
+AcademiaPortal は Java EE（Servlet / JSP / JSTL）ベースの学部ポータルサイトです。フロントは学生・教職員および一般利用者に向けて、学部紹介、教員組織、教務通知などのニュースをカテゴリ別に表示し、トップページにはカルーセルを備えます。バックオフィス（APMS 管理システム）では、管理者がニュース、カルーセル画像、添付ファイルを画面上で保守できます。ユーザーはアカウントでログインし、ロール（学生、教員、管理者など）に応じてバックオフィスや特定のニュースコンテンツへのアクセスが制御されます。
 
 ## 主な機能
 
@@ -109,7 +109,7 @@ mvnw.cmd clean package
 - **ニュース管理**: 記事の公開・編集・削除、固定表示や閲覧権限の設定。
 - **カルーセル管理**: トップページのカルーセル画像のアップロード、並べ替え、有効化・無効化。
 
-`src/main/2.sql` のサンプルアカウントは初期評価用です。デプロイ前に独自のアカウントデータへ置き換えてください。
+`src/main/2.sql` のサンプルアカウントは動作確認用です。デプロイ前に独自のアカウントデータへ置き換えてください。
 
 ## 設定
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # データベースユーティリティ SQLHelper
 ├── src/main/webapp/
 │   ├── APMS/       # バックオフィス管理ページ
+│   ├── editer/     # エディターのフロントエンドリソース（JS/CSS）
 │   ├── styles/     # フロント用スタイル
 │   ├── images/     # サイト画像
+│   ├── error.jsp   # エラーページ
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # カルーセル表の作成スクリプト
+│   └── news.sql     # ニュース表の作成スクリプト
 ├── src/main/1.sql  # ニュース・添付ファイル・カルーセルのテーブル定義
 ├── src/main/2.sql  # ユーザー表とサンプルアカウント
 ├── pom.xml         # Maven ビルド設定

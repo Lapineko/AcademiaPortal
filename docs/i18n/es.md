@@ -6,7 +6,7 @@ Un sistema de portal web para departamentos académicos, utilizado para publicar
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**Idioma / Language / 语言 / 言語 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## Descripción general
 
@@ -109,7 +109,7 @@ Inicie sesión con una cuenta cuyo rol en la tabla `Users` sea `admin` o `admint
 - **Gestión de noticias**: publicar, editar y eliminar artículos; configurar el fijado y los permisos de visualización.
 - **Gestión del carrusel**: subir, ordenar, activar o desactivar las imágenes del carrusel de la página de inicio.
 
-Las cuentas de ejemplo de `src/main/2.sql` son solo para la evaluación inicial; sustitúyalas por sus propios datos de cuenta antes del despliegue.
+Las cuentas de ejemplo de `src/main/2.sql` son solo para las primeras pruebas; sustitúyalas por sus propios datos de cuenta antes del despliegue.
 
 ## Configuración
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # Clase de utilidad de base de datos SQLHelper
 ├── src/main/webapp/
 │   ├── APMS/       # Páginas de administración del back-end
+│   ├── editer/     # Recursos front-end del editor (JS/CSS)
 │   ├── styles/     # Estilos del front-end
 │   ├── images/     # Imágenes del sitio
+│   ├── error.jsp   # Página de error
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # Script de la tabla carrusel
+│   └── news.sql     # Script de la tabla de noticias
 ├── src/main/1.sql  # Esquemas de las tablas de noticias, adjuntos y carrusel
 ├── src/main/2.sql  # Tabla de usuarios y cuentas de ejemplo
 ├── pom.xml         # Configuración de compilación de Maven

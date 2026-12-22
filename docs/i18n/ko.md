@@ -1,12 +1,12 @@
 # AcademiaPortal
 
-학술 학부를 위한 포털 웹사이트 시스템으로, 뉴스 게시, 캐러셀 이미지 및 첨부 파일 관리를 제공하며 역할 기반 접근 제어를 통해 프런트엔드 독자와 백오피스 관리자를 구분합니다.
+대학 학부를 위한 포털 웹사이트 시스템으로, 뉴스 게시, 캐러셀 이미지 및 첨부 파일 관리를 제공하며 역할 기반 접근 제어를 통해 프런트엔드 이용자와 백오피스 관리자를 구분합니다.
 
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**언어 / Language / 语言 / 言語:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## 개요
 
@@ -65,7 +65,7 @@ mysql -u root -p academiaportal < src/main/2.sql
 데이터베이스 연결 매개변수는 `src/main/java/com/academiaportal/util/SQLHelper.java`에 있습니다.
 
 - 기본적으로 `jdbc:mysql://localhost:3306/academiaportal`에 사용자 `root`로 연결합니다.
-- 비밀번호는 환경 변수 `DB_PASSWORD`에서 먼저 읽으며, 설정되지 않은 경우 코드의 자리 표시자 값이 사용됩니다. 해당 클래스의 `URL`, `USERNAME`, `PASSWORD` 상수를 환경에 맞게 수정하세요.
+- 비밀번호는 환경 변수 `DB_PASSWORD`에서 먼저 읽으며, 설정되지 않은 경우 코드에 지정된 예시 값이 사용됩니다. 해당 클래스의 `URL`, `USERNAME`, `PASSWORD` 상수를 환경에 맞게 수정하세요.
 
 ### 4. 프로젝트 빌드
 
@@ -109,7 +109,7 @@ mvnw.cmd clean package
 - **뉴스 관리**: 기사 게시, 편집, 삭제. 상단 고정 및 열람 권한 설정.
 - **캐러셀 관리**: 홈페이지 캐러셀 이미지 업로드, 정렬, 활성화 또는 비활성화.
 
-`src/main/2.sql`의 샘플 계정은 초기 평가를 위한 것이며, 배포 전에 자체 계정 데이터로 교체하세요.
+`src/main/2.sql`의 샘플 계정은 동작 확인용이며, 배포 전에 자체 계정 데이터로 교체하세요.
 
 ## 설정
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # 데이터베이스 유틸리티 SQLHelper
 ├── src/main/webapp/
 │   ├── APMS/       # 백오피스 관리 페이지
+│   ├── editer/     # 편집기 프런트엔드 리소스(JS/CSS)
 │   ├── styles/     # 프런트엔드 스타일
 │   ├── images/     # 사이트 이미지
+│   ├── error.jsp   # 오류 페이지
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # 캐러셀 테이블 생성 스크립트
+│   └── news.sql     # 뉴스 테이블 생성 스크립트
 ├── src/main/1.sql  # 뉴스, 첨부 파일, 캐러셀 테이블 스키마
 ├── src/main/2.sql  # 사용자 테이블 및 샘플 계정
 ├── pom.xml         # Maven 빌드 구성

@@ -6,7 +6,7 @@
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**語言 / Language / 言語 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## 簡介
 
@@ -65,7 +65,7 @@ mysql -u root -p academiaportal < src/main/2.sql
 資料庫連線參數位於 `src/main/java/com/academiaportal/util/SQLHelper.java`：
 
 - 預設連線 `jdbc:mysql://localhost:3306/academiaportal`，使用者名稱為 `root`。
-- 密碼優先讀取環境變數 `DB_PASSWORD`；未設定時使用程式中的佔位值，請按實際環境修改該類別中的 `URL`、`USERNAME` 與 `PASSWORD` 常數。
+- 密碼優先讀取環境變數 `DB_PASSWORD`；未設定時使用程式中的預留值，請按實際環境修改該類別中的 `URL`、`USERNAME` 與 `PASSWORD` 常數。
 
 ### 4. 建置專案
 
@@ -109,7 +109,7 @@ mvnw.cmd clean package
 - **新聞管理**：發佈、編輯、刪除新聞，設定置頂與檢視權限。
 - **輪播圖管理**：上傳、排序、啟用或停用首頁輪播圖。
 
-`src/main/2.sql` 中的範例帳號僅用於初始化體驗，部署前請替換為自己的帳號資料。
+`src/main/2.sql` 中的範例帳號僅供初次試用，部署前請替換為自己的帳號資料。
 
 ## 配置說明
 
@@ -126,14 +126,19 @@ AcademiaPortal/
 ├── src/main/java/com/academiaportal/
 │   ├── dao/        # 資料存取層（UserDAO、NewsDAO、CarouselDAO、NewsAttachmentDAO）
 │   ├── entity/     # 實體類別（User、News、Carousel、NewsAttachment）
-│   ├── filter/     # 過濾器（APMS 登入鑑權、新聞存取權限）
+│   ├── filter/     # 過濾器（APMS 登入驗證、新聞存取權限）
 │   ├── servlet/    # 控制器（Login、News、Carousel、NewsAttachment）
 │   └── util/       # SQLHelper 資料庫工具類別
 ├── src/main/webapp/
 │   ├── APMS/       # 後台管理頁面
+│   ├── editer/     # 編輯器前端資源（JS/CSS）
 │   ├── styles/     # 前台樣式
 │   ├── images/     # 網站圖片
+│   ├── error.jsp   # 錯誤頁面
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # 輪播圖表建表腳本
+│   └── news.sql     # 新聞表建表腳本
 ├── src/main/1.sql  # 新聞、附件、輪播圖表結構
 ├── src/main/2.sql  # 使用者表及範例帳號
 ├── pom.xml         # Maven 建置配置

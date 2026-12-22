@@ -6,11 +6,11 @@ Ein Portalwebsystem für akademische Fachbereiche, mit dem Nachrichten veröffen
 ![Java](https://img.shields.io/badge/Java-8-orange.svg)
 ![Maven](https://img.shields.io/badge/Maven-3.8.5-red.svg)
 
-**Sprache / Language / 语言 / 言語 / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
+**语言 / 語言 / Language / Langue / Sprache / 言語 / Idioma / 언어:** [简体中文](../../README.md) | [正體中文](zh-TW.md) | [English](en.md) | [Français](fr.md) | [Deutsch](de.md) | [日本語](ja.md) | [Español](es.md) | [한국어](ko.md)
 
 ## Überblick
 
-AcademiaPortal ist ein Hochschulportal auf Basis von Java EE (Servlet / JSP / JSTL). Das Frontend richtet sich an Studierende, Lehrende und die Öffentlichkeit und zeigt Nachrichten nach Rubriken geordnet an – etwa Fachbereichsporträt, Lehrkörper und Lehrhinweise – mit einem Karussell auf der Startseite. Das Backend (das APMS-Verwaltungssystem) bietet Administratoren visuelle Werkzeuge zur Pflege von Nachrichten, Karussellbildern und Anhängen. Benutzer melden sich mit einem Konto an; das System steuert den Zugriff auf das Backend und auf bestimmte Nachrichteninhalte anhand der Rolle (Studierende, Lehrende, Administratoren usw.).
+AcademiaPortal ist ein Hochschulportal auf Basis von Java EE (Servlet / JSP / JSTL). Das Frontend richtet sich an Studierende, Lehrende und die Öffentlichkeit und zeigt Nachrichten nach Rubriken geordnet an – etwa zur Vorstellung des Fachbereichs, zum Lehrkörper und zu Mitteilungen aus dem Lehrbetrieb – mit einem Karussell auf der Startseite. Das Backend (das APMS-Verwaltungssystem) bietet Administratoren visuelle Werkzeuge zur Pflege von Nachrichten, Karussellbildern und Anhängen. Benutzer melden sich mit einem Konto an; das System steuert den Zugriff auf das Backend und auf bestimmte Nachrichteninhalte anhand der Rolle (Studierende, Lehrende, Administratoren usw.).
 
 ## Hauptfunktionen
 
@@ -79,9 +79,9 @@ mvnw.cmd clean package
 
 Das Build-Ergebnis ist `target/AcademiaPortal-1.0-SNAPSHOT.war`.
 
-### 5. Deployments und Zugriff
+### 5. Deployment und Zugriff
 
-Die erzeugte WAR-Datei in einen Servlet-Container deployen (z. B. in das `webapps`-Verzeichnis von Tomcat) und den Container starten. Die folgenden URLs setzen einen Deployment-Kontextpfad von `/AcademiaPortal` voraus (der tatsächliche Pfad hängt vom Deploymentsnamen im Container ab):
+Die erzeugte WAR-Datei in einen Servlet-Container deployen (z. B. in das `webapps`-Verzeichnis von Tomcat) und den Container starten. Die folgenden URLs setzen einen Kontextpfad von `/AcademiaPortal` beim Deployment voraus (der tatsächliche Pfad hängt vom Namen des Deployments im Container ab):
 
 - Frontend-Startseite: `http://localhost:8080/AcademiaPortal/index.jsp`
 - Login-Seite: `http://localhost:8080/AcademiaPortal/login.jsp`
@@ -109,7 +109,7 @@ Melden Sie sich mit einem Konto an, dessen Rolle in der Tabelle `Users` `admin` 
 - **Nachrichtenverwaltung**: Artikel veröffentlichen, bearbeiten, löschen; Anheften und Leserechte konfigurieren.
 - **Karussellverwaltung**: Bilder der Startseite hochladen, ordnen, aktivieren oder deaktivieren.
 
-Die Beispielkonten in `src/main/2.sql` dienen nur der ersten Evaluation; ersetzen Sie sie vor dem Deployment durch eigene Kontodaten.
+Die Beispielkonten in `src/main/2.sql` dienen nur zum ersten Ausprobieren; ersetzen Sie sie vor dem Deployment durch eigene Kontodaten.
 
 ## Konfiguration
 
@@ -131,9 +131,14 @@ AcademiaPortal/
 │   └── util/       # Datenbank-Hilfsklasse SQLHelper
 ├── src/main/webapp/
 │   ├── APMS/       # Backend-Verwaltungsseiten
+│   ├── editer/     # Editor-Frontend-Ressourcen (JS/CSS)
 │   ├── styles/     # Frontend-Styles
 │   ├── images/     # Website-Bilder
+│   ├── error.jsp   # Fehlerseite
 │   └── WEB-INF/web.xml
+├── src/main/resources/
+│   ├── carousel.sql # Skript für die Carousel-Tabelle
+│   └── news.sql     # Skript für die News-Tabelle
 ├── src/main/1.sql  # Schemas der Tabellen Nachrichten, Anhänge und Karussell
 ├── src/main/2.sql  # Benutzertabelle und Beispielkonten
 ├── pom.xml         # Maven-Build-Konfiguration
