@@ -77,7 +77,7 @@ Database connection parameters live in `src/main/java/com/academiaportal/util/SQ
 mvnw.cmd clean package
 ```
 
-The build produces `target/AcademiaPortal-1.0-SNAPSHOT.war`.
+Per the `pom.xml` configuration, the intended artifact is `target/AcademiaPortal-1.0-SNAPSHOT.war`; however, due to the known issue described below, running the build as-is currently does not produce this WAR.
 
 ### 5. Deploy and access
 
@@ -144,6 +144,12 @@ AcademiaPortal/
 ├── pom.xml         # Maven build configuration
 └── mvnw / mvnw.cmd # Maven Wrapper scripts
 ```
+
+## Known Issue (Build)
+
+- All 15 Java source files in this repository (under `src/main/java/`) currently begin with a UTF-8 BOM (`\ufeff`). Running `./mvnw clean package` as shown above fails at the compile phase with the javac error `illegal character: '\ufeff'`, and **no WAR is produced**.
+- Suggested troubleshooting: re-save the Java source files as UTF-8 without BOM, then run the build again.
+- Not yet verified in practice: the project build and WAR generation, the database connection, and page access after deployment. The relevant steps in this document have not been confirmed in a real environment; please rely on the test results in your own environment.
 
 ## Contributing
 

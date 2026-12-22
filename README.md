@@ -77,7 +77,7 @@ mysql -u root -p academiaportal < src/main/2.sql
 mvnw.cmd clean package
 ```
 
-构建产物为 `target/AcademiaPortal-1.0-SNAPSHOT.war`。
+按 `pom.xml` 配置，目标产物应为 `target/AcademiaPortal-1.0-SNAPSHOT.war`；受下方「已知问题（构建）」影响，当前直接构建不会生成该 WAR。
 
 ### 5. 部署并访问
 
@@ -144,6 +144,12 @@ AcademiaPortal/
 ├── pom.xml         # Maven 构建配置
 └── mvnw / mvnw.cmd # Maven Wrapper 脚本
 ```
+
+## 已知问题（构建）
+
+- 当前仓库全部 15 个 Java 源文件（`src/main/java/` 下）开头带有 UTF-8 BOM（`\ufeff`）。直接执行上述 `./mvnw clean package` 会在 compile 阶段因 javac 报错 `illegal character: '\ufeff'` 而失败，**不会生成 WAR**。
+- 排查方向：先将 Java 源文件另存为无 BOM 的 UTF-8 编码，再重新执行构建。
+- 尚未实际验证成功的环节：项目构建与 WAR 生成、数据库连接、部署后的页面访问。本文档中的相关步骤均未在真实环境中验证通过，请以实际环境的测试结果为准。
 
 ## 参与贡献
 

@@ -77,7 +77,7 @@ mysql -u root -p academiaportal < src/main/2.sql
 mvnw.cmd clean package
 ```
 
-빌드 결과물은 `target/AcademiaPortal-1.0-SNAPSHOT.war`입니다.
+`pom.xml` 설정상 목표 산출물은 `target/AcademiaPortal-1.0-SNAPSHOT.war`이지만, 아래에 설명된 알려진 문제로 인해 현재 그대로 빌드해도 이 WAR는 생성되지 않습니다.
 
 ### 5. 배포 및 접속
 
@@ -144,6 +144,12 @@ AcademiaPortal/
 ├── pom.xml         # Maven 빌드 구성
 └── mvnw / mvnw.cmd # Maven Wrapper 스크립트
 ```
+
+## 알려진 문제(빌드)
+
+- 이 리포지토리의 전체 15개 Java 소스 파일(`src/main/java/` 아래)은 현재 모두 UTF-8 BOM(`\ufeff`)으로 시작합니다. 위에 안내된 `./mvnw clean package`를 그대로 실행하면 compile 단계에서 javac 오류 `illegal character: '\ufeff'`로 실패하며, **WAR가 생성되지 않습니다**.
+- 해결 방향: 먼저 Java 소스 파일을 BOM 없는 UTF-8로 다시 저장한 후 빌드를 재실행하세요.
+- 아직 실제로 검증되지 않은 항목: 프로젝트 빌드 및 WAR 생성, 데이터베이스 연결, 배포 후 페이지 접근. 이 문서의 해당 단계는 실제 환경에서 확인되지 않았으므로 실제 환경의 테스트 결과를 기준으로 하세요.
 
 ## 기여
 

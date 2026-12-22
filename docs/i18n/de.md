@@ -77,7 +77,7 @@ Die Verbindungsparameter liegen in `src/main/java/com/academiaportal/util/SQLHel
 mvnw.cmd clean package
 ```
 
-Das Build-Ergebnis ist `target/AcademiaPortal-1.0-SNAPSHOT.war`.
+Laut `pom.xml`-Konfiguration ist das Zielartefakt `target/AcademiaPortal-1.0-SNAPSHOT.war`; aufgrund des unten beschriebenen bekannten Problems wird bei einem direkten Build derzeit jedoch kein WAR erzeugt.
 
 ### 5. Deployment und Zugriff
 
@@ -144,6 +144,12 @@ AcademiaPortal/
 ├── pom.xml         # Maven-Build-Konfiguration
 └── mvnw / mvnw.cmd # Maven-Wrapper-Skripte
 ```
+
+## Bekanntes Problem (Build)
+
+- Alle 15 Java-Quelldateien in diesem Repository (unter `src/main/java/`) beginnen derzeit mit einem UTF-8-BOM (`\ufeff`). Die oben beschriebene Ausführung von `./mvnw clean package` scheitert in der Compile-Phase mit dem javac-Fehler `illegal character: '\ufeff'`; **es wird kein WAR erzeugt**.
+- Ansatz zur Fehlerbehebung: Speichern Sie die Java-Quelldateien zunächst als UTF-8 ohne BOM und führen Sie den Build anschließend erneut aus.
+- Bisher nicht erfolgreich verifiziert: der Projekt-Build und die WAR-Erzeugung, die Datenbankverbindung sowie der Seitenaufruf nach dem Deployment. Die entsprechenden Schritte in diesem Dokument wurden in keiner realen Umgebung bestätigt; maßgeblich sind die Testergebnisse in Ihrer eigenen Umgebung.
 
 ## Mitwirken
 

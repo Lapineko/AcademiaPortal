@@ -77,7 +77,7 @@ Les paramètres de connexion se trouvent dans `src/main/java/com/academiaportal/
 mvnw.cmd clean package
 ```
 
-La compilation produit `target/AcademiaPortal-1.0-SNAPSHOT.war`.
+Selon la configuration du `pom.xml`, l'artefact cible est `target/AcademiaPortal-1.0-SNAPSHOT.war` ; toutefois, en raison du problème connu décrit ci-dessous, la compilation telle quelle ne produit actuellement pas ce WAR.
 
 ### 5. Déployer et accéder
 
@@ -144,6 +144,12 @@ AcademiaPortal/
 ├── pom.xml         # Configuration de la compilation Maven
 └── mvnw / mvnw.cmd # Scripts Maven Wrapper
 ```
+
+## Problème connu (compilation)
+
+- Les 15 fichiers source Java du dépôt (dans `src/main/java/`) commencent actuellement tous par un BOM UTF-8 (`\ufeff`). L'exécution de `./mvnw clean package` comme indiqué ci-dessus échoue à la phase compile avec l'erreur javac `illegal character: '\ufeff'`, et **aucun WAR n'est produit**.
+- Piste de résolution : réenregistrez les fichiers source Java en UTF-8 sans BOM, puis relancez la compilation.
+- Points non vérifiés en pratique : la compilation du projet et la génération du WAR, la connexion à la base de données et l'accès aux pages après déploiement. Les étapes correspondantes de ce document n'ont pas été confirmées dans un environnement réel ; fiez-vous aux résultats de vos propres tests.
 
 ## Contribuer
 
